@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Le mie poesie - Roberto Battaggia</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; background-color: #f6f4ef; color: #2c2a29; margin: 0; padding: 16px; line-height: 1.6; }
+    .container { max-width: 860px; margin: 16px auto; background: #ffffff; padding: 26px 20px; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); border-top: 6px solid #4a3f35; }
+    .nav-btn { display: inline-block; text-decoration: none; background: #eae3d9; color: #2c221e; padding: 8px 14px; border-radius: 6px; font-family: sans-serif; font-size: 0.92rem; border: none; cursor: pointer; }
+    .nav-btn:hover { background: #dfd5c7; }
+    h1 { text-align: center; font-size: 1.9rem; margin: 12px 0 8px 0; color: #2c221e; }
+    .note { text-align: center; font-size: 0.98rem; color: #554e49; background: #faf8f5; padding: 12px; border-radius: 8px; border: 1px solid #e6e0d6; margin-bottom: 22px; }
+    .poem-list { list-style: none; padding: 0; margin: 0 0 24px 0; }
+    .poem-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #ece6dc; gap: 10px; }
+    .poem-title { font-size: 1.15rem; font-weight: bold; color: #3a2e25; }
+    .btn-group { display: flex; gap: 10px; }
+    .btn { text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.92rem; font-family: sans-serif; cursor: pointer; border: none; }
+    .btn-view { background: #4a3f35; color: #ffffff; }
+    .btn-full { background: #eae3d9; color: #2c221e; }
+    .viewer-box { margin-top: 20px; border: 2px solid #dfd8ce; border-radius: 10px; overflow: hidden; background: #525659; }
+    .viewer-bar { background: #4a3f35; color: #fff; padding: 10px 14px; font-family: sans-serif; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; }
+    iframe { width: 100%; height: 78vh; border: none; display: block; }
+    .bottom-nav { background: #faf8f5; padding: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; border-top: 1px solid #dfd8ce; }
+    .footer { text-align: center; border-top: 1px solid #e6e0d6; padding-top: 18px; margin-top: 26px; font-size: 0.92rem; color: #6b5e55; }
+    .counter { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container" id="cima-pagina">
+    <a class="nav-btn" href="index.html">&larr; Torna alla pagina principale</a>
+    <h1>Le mie poesie</h1>
+    <div class="note">Tutte le poesie sono in formato A4. Su cellulare puoi usare <strong>Apri a schermo intero</strong> per scorrere e ingrandire con due dita.</div>
+
+    <ul class="poem-list">
+      <li class="poem-item">
+        <span class="poem-title">1) Venezia</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('01_Venezia.pdf', '1) Venezia')">Leggi qui</button>
+          <a class="btn btn-full" href="01_Venezia.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">2) Nel soffitto dell'eternità</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia(&quot;02_Nel soffitto dell'eternità.pdf&quot;, &quot;2) Nel soffitto dell'eternità&quot;)">Leggi qui</button>
+          <a class="btn btn-full" href="02_Nel soffitto dell'eternità.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">3) Per la via stretta e angusta</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('03_Per la via stretta e angusta.pdf', '3) Per la via stretta e angusta')">Leggi qui</button>
+          <a class="btn btn-full" href="03_Per la via stretta e angusta.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">4) La bufera 2025</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('04_La bufera 2025.pdf', '4) La bufera 2025')">Leggi qui</button>
+          <a class="btn btn-full" href="04_La bufera 2025.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">5) Nostalgia che mi circonda</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('05_Nostalgia che mi circonda.pdf', '5) Nostalgia che mi circonda')">Leggi qui</button>
+          <a class="btn btn-full" href="05_Nostalgia che mi circonda.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">6) Mano nella mano</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('06_Mano nella mano.pdf', '6) Mano nella mano')">Leggi qui</button>
+          <a class="btn btn-full" href="06_Mano nella mano.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">7) Sulle ali del tuo spirito</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('07_Sulle ali del tuo spirito.pdf', '7) Sulle ali del tuo spirito')">Leggi qui</button>
+          <a class="btn btn-full" href="07_Sulle ali del tuo spirito.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">8) Milano nella nebbia</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('08_Milano nella nebbia.pdf', '8) Milano nella nebbia')">Leggi qui</button>
+          <a class="btn btn-full" href="08_Milano nella nebbia.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">9) In un mondo disumano</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('09_In un mondo disumano.pdf', '9) In un mondo disumano')">Leggi qui</button>
+          <a class="btn btn-full" href="09_In un mondo disumano.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">10) Assisi</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('10_Assisi.pdf', '10) Assisi')">Leggi qui</button>
+          <a class="btn btn-full" href="10_Assisi.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">11) L'aspettativa</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia(&quot;11_L'aspettativa.pdf&quot;, &quot;11) L'aspettativa&quot;)">Leggi qui</button>
+          <a class="btn btn-full" href="11_L'aspettativa.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">12) Monti posati</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia('12_Monti posati.pdf', '12) Monti posati')">Leggi qui</button>
+          <a class="btn btn-full" href="12_Monti posati.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+      <li class="poem-item">
+        <span class="poem-title">13) Parigi d'infanzia</span>
+        <div class="btn-group">
+          <button class="btn btn-view" onclick="apriPoesia(&quot;13_Parigi d'infanzia.pdf&quot;, &quot;13) Parigi d'infanzia&quot;)">Leggi qui</button>
+          <a class="btn btn-full" href="13_Parigi d'infanzia.pdf" target="_blank">Apri a schermo intero</a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="viewer-box" id="box-lettura">
+      <div class="viewer-bar">
+        <span id="titolo-corrente">Anteprima: 1) Venezia</span>
+      </div>
+      <iframe id="pdf-frame" src="01_Venezia.pdf"></iframe>
+      <div class="bottom-nav">
+        <button class="nav-btn" onclick="tornaElenco()">&uarr; Torna all'elenco Poesie</button>
+        <a class="nav-btn" href="index.html">&larr; Torna alla pagina principale</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>&copy; 2026 Roberto Battaggia - Tutti i diritti riservati.</div>
+      <div class="counter">
+        <img src="https://hits.sh/roberto-battaggia-archive.github.io/poesie.html.svg?style=flat-square&label=Visite%20poesie&color=4a3f35&labelColor=8c735b" alt="Contatore visite poesie"/>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function apriPoesia(file, titolo) {
+      document.getElementById('pdf-frame').src = file;
+      document.getElementById('titolo-corrente').textContent = 'Anteprima: ' + titolo;
+      document.getElementById('box-lettura').scrollIntoView({behavior: 'smooth'});
+    }
+    function tornaElenco() {
+      document.getElementById('cima-pagina').scrollIntoView({behavior: 'smooth'});
+    }
+  </script>
+</body>
+</html>
