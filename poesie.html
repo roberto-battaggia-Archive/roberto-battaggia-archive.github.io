@@ -202,7 +202,7 @@
       </div>
         </li>
             </ul>
-    <div class="viewer-box" id="box-lettura">
+    <div class="viewer-box" id="box-lettura" style="display:none;">
       <div class="viewer-bar">
         <span id="titolo-corrente">Anteprima: 1) Venezia</span>
       </div>
@@ -222,12 +222,13 @@
   </div>
 
   <script>
-    function apriPoesia(file, titolo) {
+    function apriPoesia(file, titolo) {document.getElementById('box-lettura').style.display = 'block';
       document.getElementById('pdf-frame').src = file;
       document.getElementById('titolo-corrente').textContent = 'Anteprima: ' + titolo;
       document.getElementById('box-lettura').scrollIntoView({behavior: 'smooth'});
     }
     function tornaElenco() {
+      document.getElementById('box-lettura').style.display = 'none';
       document.getElementById('cima-pagina').scrollIntoView({behavior: 'smooth'});
     }
   </script>
