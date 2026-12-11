@@ -30,3 +30,54 @@
 </head>
 <body id="cima-pagina">
     <div class="container">
+        <h1>Riflessioni teologiche</h1>
+        
+        <ul class="saggio-list">
+            <li class="saggio-item">
+                <span class="saggio-title">1) Un incontro col Padre Celeste</span>
+                <div class="btn-group">
+                    <button class="btn btn-view" onclick="apriSaggio(&quot;T01_Un incontro col Padre Celeste.pdf&quot;, &quot;1) Un incontro col Padre Celeste&quot;)">Leggi qui</button>
+                    <a class="btn btn-full" href="T01_Un incontro col Padre Celeste.pdf" target="_blank">Apri a schermo intero</a>
+                </div>
+            </li>
+        </ul>
+
+        <div class="viewer-box" id="box-lettura" style="display:none;">
+            <div class="viewer-bar">
+                <span id="titolo-corrente">Anteprima: 1) Un incontro col Padre Celeste</span>
+            </div>
+            <iframe id="pdf-frame" src="T01_Un incontro col Padre Celeste.pdf"></iframe>
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="tornaElenco()">&uarr; Torna all'elenco Saggi</button>
+                <a class="nav-btn" href="index.html">&larr; Torna al Menu Generale</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <p><strong>Altre riflessioni in preparazione</strong></p>
+            <p>Ulteriori saggi e meditazioni teologiche sono in fase di revisione e verranno pubblicati a breve.</p>
+        </div>
+
+        <a class="nav-btn" href="index.html">&larr; Torna al Menu Generale</a>
+        <div class="footer">
+            <div>&copy; 2026 Roberto Battaggia - Tutti i diritti riservati.</div>
+            <div class="counter">
+                <img src="https://hits.sh/roberto-battaggia-archive.github.io/teologia.html.svg?style=flat-square&label=Visite&color=4a3f35&labelColor=8c735b" alt="Visite">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function apriSaggio(file, titolo) {
+            document.getElementById('box-lettura').style.display = 'block';
+            document.getElementById('pdf-frame').src = file;
+            document.getElementById('titolo-corrente').textContent = 'Anteprima: ' + titolo;
+            document.getElementById('box-lettura').scrollIntoView({behavior: 'smooth'});
+        }
+        function tornaElenco() {
+            document.getElementById('box-lettura').style.display = 'none';
+            document.getElementById('cima-pagina').scrollIntoView({behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
