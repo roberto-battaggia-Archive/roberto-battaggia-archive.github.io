@@ -2,43 +2,61 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title>Richieste Schemi Elettronici</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Richieste e Contatti — Roberto Battaggia</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; background-color: #f6f4ef; color: #2c2a29; margin: 0; padding: 20px; line-height: 1.6; }
+    .container { max-width: 650px; margin: 20px auto; background: #ffffff; padding: 32px 24px; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); border: 1px solid #e6e0d6; }
+    h1 { text-align: center; font-size: 1.8rem; margin-bottom: 6px; color: #2c221e; }
+    .subtitle { text-align: center; font-style: italic; color: #6b5e55; margin-bottom: 24px; font-size: 1rem; }
+    .back-link { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #4a3525; background: #f4efe6; border: 1px solid #8c735b; padding: 6px 14px; border-radius: 6px; font-size: 0.92rem; }
+    .back-link:hover { background: #ebe3d5; }
+    label { display: block; font-weight: bold; color: #4a3525; margin-bottom: 16px; font-size: 0.98rem; }
+    input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #dfd8ce; border-radius: 6px; background: #faf8f5; font-family: inherit; font-size: 0.96rem; color: #2c2a29; box-sizing: border-box; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #8c735b; background: #ffffff; }
+    button { background-color: #4a3525; color: #ffffff; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 1rem; font-weight: bold; width: 100%; transition: background 0.2s; }
+    button:hover { background-color: #2c221e; }
+    .footer { text-align: center; border-top: 1px solid #e6e0d6; padding-top: 18px; margin-top: 28px; font-size: 0.9rem; color: #6b5e55; }
+  </style>
 </head>
 <body>
+<div class="container">
+  <a class="back-link" href="index.html">&larr; Torna al Menu Principale</a>
+  <h1>Richieste e Contatti</h1>
+  <div class="subtitle">Modulo per richieste tecniche su schemi elettronici o altri progetti</div>
 
-<form action="https://formspree.io/f/meakayzw" method="POST" style="max-width: 500px; font-family: sans-serif; margin: 20px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
-  <h2>Richieste Schemi Elettronici o altri progetti</h2>
-  <p>Compila tutti i campi con precisione per ricevere risposta.</p>
+  <form action="https://formspree.io/f/meakayzw" method="POST">
+    <label>Nome e Cognome / Azienda:
+      <input type="text" name="nome" required>
+    </label>
 
-  <label><strong>Nome e Cognome / Azienda:</strong><br>
-    <input type="text" name="nome" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;">
-  </label><br><br>
+    <label>La tua Email (per la risposta):
+      <input type="email" name="email" required>
+    </label>
 
-  <label><strong>La tua Email (per la risposta):</strong><br>
-    <input type="email" name="email" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;">
-  </label><br><br>
+    <label>Sigla o Nome dello Schema / Progetto:
+      <input type="text" name="schema_riferimento" placeholder="Es. Alimentatore stabilizzato, scheda relè..." required>
+    </label>
 
-  <label><strong>Sigla o Nome dello Schema / Progetto:</strong><br>
-    <input type="text" name="schema_riferimento" placeholder="Es. Alimentatore stabilizzato, scheda relè..." required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;">
-  </label><br><br>
+    <label>Motivo del contatto:
+      <select name="tipo_richiesta" required>
+        <option value="">-- Seleziona un'opzione --</option>
+        <option value="Acquisto schema / PCB">Acquisto file schema / PCB</option>
+        <option value="Progetto su misura">Richiesta nuovo progetto su misura</option>
+        <option value="Consulenza tecnica">Consulenza tecnica specifica</option>
+      </select>
+    </label>
 
-  <label><strong>Motivo del contatto:</strong><br>
-    <select name="tipo_richiesta" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;">
-      <option value="">-- Seleziona un'opzione --</option>
-      <option value="Acquisto schema / PCB">Acquisto file schema / PCB</option>
-      <option value="Progetto su misura">Richiesta nuovo progetto su misura</option>
-      <option value="Consulenza tecnica">Consulenza tecnica specifica</option>
-    </select>
-  </label><br><br>
+    <label>Dettagli tecnici della richiesta:
+      <textarea name="messaggio" rows="5" placeholder="Descrivi tensioni, correnti, dimensioni o specifiche richieste..." required></textarea>
+    </label>
 
-  <label><strong>Dettagli tecnici della richiesta:</strong><br>
-    <textarea name="messaggio" rows="5" placeholder="Descrivi tensioni, correnti, dimensioni o specifiche richieste..." required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;"></textarea>
-  </label><br><br>
+    <button type="submit">Invia Richiesta Tecnica</button>
+  </form>
 
-  <button type="submit" style="background-color: #d93829; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%;">
-    Invia Richiesta Tecnica
-  </button>
-</form>
-
+  <div class="footer">
+    &copy; 2026 Roberto Battaggia - Tutti i diritti riservati.
+  </div>
+</div>
 </body>
 </html>
